@@ -21,6 +21,10 @@ import {
 import { useVersionCheck } from '../../../../hooks/useVersionCheck.js';
 import VersionAlert from '../VersionAlert/VersionAlert.js';
 
+// 本地定制：模型分析工具是独立部署在同域 /analysis/ 下的静态应用，不属于本站路由，
+// 点击时需要浏览器整页跳转，不能交给前端路由处理。
+export const MODEL_ANALYSIS_PATH = '/analysis/index.html';
+
 const SideNavigation = () => {
   const { pathname } = useLocation();
   const navigate = useAppNavigate();
@@ -60,6 +64,11 @@ const SideNavigation = () => {
               text: t(`breadcrumbs.${PageId.MODELS}`, { ns: 'navigation' }),
               href: getPath(PageId.MODELS),
             },
+            {
+              type: 'link',
+              text: t('breadcrumbs.modelAnalysis', { ns: 'navigation' }),
+              href: MODEL_ANALYSIS_PATH,
+            },
           ],
         },
       ]
@@ -74,6 +83,11 @@ const SideNavigation = () => {
         header={{ href: getPath(PageId.HOME), text: t('serviceName', { ns: 'common' }) }}
         onFollow={(e) => {
           e.preventDefault();
+          if (e.detail.href === MODEL_ANALYSIS_PATH) {
+            // 独立应用，整页跳转
+            window.location.assign(MODEL_ANALYSIS_PATH);
+            return;
+          }
           navigate(e.detail.href);
         }}
         items={[

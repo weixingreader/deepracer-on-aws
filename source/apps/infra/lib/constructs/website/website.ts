@@ -230,7 +230,8 @@ export class StaticWebsite extends Construct {
       // The live-race broadcast handler writes public/leaderboards/*.json into this same
       // bucket at runtime (for the unauthenticated leaderboard page's initial S3 hydration).
       // Exclude that prefix from the deployment's prune so those files survive future deploys.
-      exclude: ['public/leaderboards/*'],
+      // 本地定制：analysis/* 是独立部署的模型分析工具，同样排除在清理范围外，主站更新不会删除它。
+      exclude: ['public/leaderboards/*', 'analysis/*'],
     });
 
     addCfnGuardSuppressionForAutoCreatedLambdas(this, 'CDKBucketDeployment');
